@@ -5,7 +5,7 @@ Talend release used : 6.4.1 (adapt this version according to your talend version
 
 ## Nexus Continuous Integration repositories
 
-**1. Create the next repositories on Nexus server **
+**1. Create the next repositories on Nexus server**
 
 * talend-updates (add patch in this repositoriy)
 * talend-custom-libs (reserved for cicd)
