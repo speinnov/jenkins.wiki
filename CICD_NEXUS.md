@@ -89,7 +89,9 @@ We customized the talend_user_settings.xml to decalre the login authentification
         </server>
      </servers>
 
-**5. Commandline to run with Maven and Jenkins deployment pipeline ** 
+This part of** [pom.xml](https://github.com/speinnov/jenkins/blob/master/NEXUS_PARAM/pom_addon.xml)** can be added to the project by using talend studio and project parameters/maven
+ 
+**5. Commandline to run with Maven and Jenkins deployment pipeline** 
 
 mvn clean deploy -Dmaven.test.skip=true
 
