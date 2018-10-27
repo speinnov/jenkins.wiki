@@ -11,6 +11,8 @@ MAVEN_HOME=$M2_HOME
 M3=$M2_HOME/bin
 
 
+## 1. Maven settings file 
+
 There is tow options to configure the maven settings:
 
 ## Options 1:
@@ -18,19 +20,19 @@ In then maven settings.xml. file ($M2_HOME/confg/settings.xml) , added
 
 * The location of commandline .m2 : 
 
-<localRepository>/Applications/CommandLine641/configuration/.m2/repository</localRepository>
+{localRepository}/Applications/CommandLine641/configuration/.m2/repository</localRepository>
 
 * Configure the credential to log into Nexus server 
 
-`<servers> 
-... 
-<server> 
-   <id>talendNexus</id> 
-   <username>admin</username> 
-   <password>Talend123</password> 
-</server> 
-... 
-</servers>  ` 
+		<servers> 
+		... 
+		<server> 
+		   <id>talendNexus</id> 
+		   <username>admin</username> 
+		   <password>Talend123</password> 
+		</server> 
+		... 
+		</servers> 
 
 
 **Optional:** to encrypt Nexus or maven password use [Maven password Encryption](http://maven.apache.org/guides/mini/guide-encryption.html): 
@@ -43,12 +45,43 @@ _{2mwseRlMeH0HoChGbO2D6Z/RPrjUIW+NYIeZAx++tk4=}_
  
 The new configuration in the settings.xml file:
 
-`<server> 
-<id>talendNexus</id> 
-<username>admin</username> 
-<password>{2mwseRlMeH0HoChGbO2D6Z/RPrjUIW+NYIeZAx++tk4=}</password> 
-</server> `
+		<server> 
+		  <id>talendNexus</id> 
+		  <username>admin</username> 
+		  <password>{2mwseRlMeH0HoChGbO2D6Z/RPrjUIW+NYIeZAx++tk4=}</password> 
+		</server> 
 
 
 ## Option2
+
+Move the path of the local repository, to talend user maven XML file, you need to set the path in settings.xml.
+
+{user local folder}/.m2/settings.xml
+or 
+{commandline local folder}/configuration/talend_user_maven.xml
+
+
+## 2. Import maven plugins into Nexus repository and install CI Builder into maven
+
+Download from internet dependencies of Talend CI Builder, run this command from maven local folder :
+we suppose that you decompressed Talend ci_builder zip file in /opt/talend/ci_builer
+
+_mvn install:install-file -Dfile=/opt/talend/ci_builer/ci.builder-6.4.1.jar -DpomFile=/opt/talend/ci_builer/ci.builder-6.4.1.pom_
+
+
+Added the customized pom.xml file per project, you can store this file into the GitHub  workspace and project folder or you share it on the local folder. You will use this file during the build and deploy opérations on Jenkins pipeline.
+
+[talend_pom.xml](https://github.com/speinnov/jenkins/blob/master/maven/talend_pom.xml)
+
+Try to customize the version number of talend CI_Builder in this file.
+
+		<groupId>org.talend</groupId> 
+		<artifactId>ci.builder</artifactId>  
+		<version>6.4.1</version> 
+
+ 
+
+
+
+
 
