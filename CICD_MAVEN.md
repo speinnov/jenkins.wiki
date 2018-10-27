@@ -69,9 +69,11 @@ we suppose that you decompressed Talend ci_builder zip file in /opt/talend/ci_bu
 _mvn install:install-file -Dfile=/opt/talend/ci_builer/ci.builder-6.4.1.jar -DpomFile=/opt/talend/ci_builer/ci.builder-6.4.1.pom_
 
 
-Added the customized pom.xml file per project, you can store this file into the GitHub  workspace and project folder or you share it on the local folder. You will use this file during the build and deploy opérations on Jenkins pipeline.
+Added the customized pom.xml file per project, you can store this file into the GitHub  workspace and project folder or you share it on the local folder. You will use this file during the build and deploy opérations on Jenkins pipeline. It defines the goals that the first stage of the CI process will attempt by the Jenkins pipeline steps.
 
 [talend_pom.xml](https://github.com/speinnov/jenkins/blob/master/maven/talend_pom.xml)
+
+This file contains default information  about the project and configuration details used by Maven to build the talend project like dependencies, the plugins or goals that can be executed, the build profiles, the project version, description, developers, mailing lists and such can also be specified in this file
 
 Try to customize the version number of talend CI_Builder in this file.
 
@@ -79,8 +81,13 @@ Try to customize the version number of talend CI_Builder in this file.
 		<artifactId>ci.builder</artifactId>  
 		<version>6.4.1</version> 
 
- 
+The maven message after running man command:
 
+_[INFO] --- maven-install-plugin:2.4:install-file (default-cli) @ standalone-pom ---_
+_[INFO] Installing /opt/talend/talend_builder/Talend-CI-Builder-20170623_1246-V6.4.1/ci.builder-6.4.1.jar to /opt/talend/CommandLine641/configuration/.m2/repository/org/talend/ci.builder/6.4.1/ci.builder-6.4.1.jar_
+_[INFO] Installing /opt/talend/talend_builder/Talend-CI-Builder-20170623_1246-V6.4.1/ci.builder-6.4.1.pom to /opt/talend/CommandLine641/configuration/.m2/repository/org/talend/ci.builder/6.4.1/ci.builder-6.4.1.pom_
+
+No the jar and pom file transferred into the commandline local repository {commandline local folder}/configuration/.m2
 
 
 
