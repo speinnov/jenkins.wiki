@@ -1,6 +1,6 @@
 # Prepare Jenkins jobs for Talend CI/CD
 
-Configure Jenkins folders
+## Configure Jenkins folders
 
 * Move default Jenkins folder ({home folder}/.jenkins) to a specific folder like : /opt/JENKINS_HOME
 
@@ -27,6 +27,21 @@ and start the server :
 ./start_jenkins_server.sh
 
 
-Jenkins configuration
+## Plugins needed for Talend CI/CD
 
-1.
+Next plugins should be installed and enabled:
+
+* Maven Integration Plugin, 
+* Subversion Plugin, the Gitlab Plugin or the Git and Github plugins 
+
+
+
+Jenkins configuration depend on your system OS...
+
+1.Manage Jenkins > Configure System.
+Configure the 
+JDK1_8 link. /Library/Java/JavaVirtualMachines/jdk1.8.0_92.jdk/Contents/Home
+and Maven : MVN353   link /usr/local/Cellar/maven/3.5.3/libexec/bin
+
+
+
