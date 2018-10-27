@@ -81,14 +81,13 @@ Try to customize the version number of talend CI_Builder in this file.
 		<artifactId>ci.builder</artifactId>  
 		<version>6.4.1</version> 
 
-The maven message after running man command:
+The maven message after running mvn commandline:
 
 _[INFO] --- maven-install-plugin:2.4:install-file (default-cli) @ standalone-pom ---_
 _[INFO] Installing /opt/talend/talend_builder/Talend-CI-Builder-20170623_1246-V6.4.1/ci.builder-6.4.1.jar to /opt/talend/CommandLine641/configuration/.m2/repository/org/talend/ci.builder/6.4.1/ci.builder-6.4.1.jar_
 _[INFO] Installing /opt/talend/talend_builder/Talend-CI-Builder-20170623_1246-V6.4.1/ci.builder-6.4.1.pom to /opt/talend/CommandLine641/configuration/.m2/repository/org/talend/ci.builder/6.4.1/ci.builder-6.4.1.pom_
 
 No the jar and pom file transferred into the commandline local repository {commandline local folder}/configuration/.m2
-
 
 
 
