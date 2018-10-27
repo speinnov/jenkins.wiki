@@ -33,4 +33,64 @@ see talend commandline installation in this wiki for more detailed on <commandli
 * talend-releases (reserved for release artifact)
 * talend-snapshots (reserved for snapshot artifact)
 
+**4. How to Deploy the Artifacts of a Project to Nexus, with Maven**
+
+see this link [Maven deploy to Nexus](https://blog.sonatype.com/maven-deploy-to-nexus)
+
+In the POM.XML the Talend Project you can added next elements : 
+
+distributionManagement is the repository information where the packaged artifacts will be deployed,  
+The deploy goal of the plugin is mapped to the deploy phase of the Maven build.
+
+              <distributionManagement>
+		   <snapshotRepository>
+		      <id>nexus-snapshots</id>
+		      <url>http://localhost:8181/nexus/content/repositories/talend-snapshots</url>
+		   </snapshotRepository>
+		</distributionManagement>
+		  
+		<!-- disable the existing, default mapping -->
+		<plugin>
+		   <groupId>org.apache.maven.plugins</groupId>
+		   <artifactId>maven-deploy-plugin</artifactId>
+		   <version>${maven-deploy-plugin.version}</version>
+		   <configuration>
+		      <skip>true</skip>
+		   </configuration>
+		</plugin>
+		<!-- activate the nexus  plugin -->
+		<plugin>
+		   <groupId>org.sonatype.plugins</groupId>
+		   <artifactId>nexus-staging-maven-plugin</artifactId>
+		   <version>1.5.1</version>
+		   <executions>
+		      <execution>
+		         <id>default-deploy</id>
+		         <phase>deploy</phase>
+		         <goals>
+		            <goal>deploy</goal>
+		         </goals>
+		      </execution>
+		   </executions>
+		   <configuration>
+		      <serverId>nexus</serverId>
+		      <nexusUrl>http://localhost:8181/nexus/</nexusUrl>
+		      <skipStaging>true</skipStaging>
+		   </configuration>
+		</plugin>
+
+We customized the talend_user_settings.xml to decalre the login authentification to Nexus (see server section) 
   
+     <servers>
+        <server>
+           <id>nexus-snapshots</id>
+           <username>deployment</username>
+           <password>the_pass_for_the_deployment_user</password>
+        </server>
+     </servers>
+
+**5. Commandline to run with Maven and Jenkins deployment pipeline ** 
+
+mvn clean deploy -Dmaven.test.skip=true
+
+for more details see [JENKINS-CICD-PIPELINE](https://github.com/speinnov/jenkins/wiki/JENKINS-CICD-PIPELINE) section in this wiki. 
