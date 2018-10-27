@@ -5,14 +5,14 @@ Talend release used : 6.4.1 (adapt this version according to your talend version
 
 ## Nexus Continuous Integration repositories
 
-1. Create the next repositories: 
+**1. Create the next repositories on Nexus server **
 
-* talend-updates. (add patch in this repositoriy)
-* talend-custom-libs. (reserved for cicd)
+* talend-updates (add patch in this repositoriy)
+* talend-custom-libs (reserved for cicd)
 * talend-custom-libs-release (reserved for cicd)
 * talend-custom-libs-snapshot (reserved for cicd)
 
-2. Install Talend CI Builder and upload it on Nexus
+**2. Install Talend CI Builder and upload it on Nexus**
 
 * Download from Talend software repository according to your talend version and Unzip the Talend-CI-Builder-V6.4.1.zip . Load it in the **thirdparty** reporsitory on Nexus server (declared in maven_user_settings.xml )
 
@@ -27,5 +27,10 @@ _mvn deploy:deploy-file -Dfile=ci.builder-6.4.1.jar -DpomFile=ci.builder-6.4.1.p
   
 see talend commandline installation in this wiki for more detailed on <commandlinePath>/configuration/maven_user_settings.xml
 
+
+**3. Talend snapshots and release repositories**
+
+* talend-releases (reserved for release artifact)
+* talend-snapshots (reserved for snapshot artifact)
 
   
