@@ -1,4 +1,4 @@
-# Jenkins & Talend fo CI/CD process
+# Jenkins & Talend for CI/CD process
 
 The Talend CI Server will integrate the next installation components:
 
