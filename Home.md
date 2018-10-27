@@ -1,5 +1,15 @@
 # Jenkins & Talend fo CI/CD process
-How install talend on cicd chain
+
+The Talend CI Server will integrate the next installation components:
+
+* CommandLine (Talend component to generate source code and deploy artifacts )
+* Jenkins: to create jobs for CI pipeline
+* Maven (for build source code)
+* CI Builder plugin (Talend libraries to generate source code)
+* Nexus to centralize maven and talend plugins and store Talend project artifacts
+* Tower Ansible to deploy talend project on the TAC server
+
+Flow next steps to install your CI/CD servers
 
 1. Install [Talend commandline](https://github.com/speinnov/jenkins/wiki/CICD_TALEND_COMMANDLINE)
 
