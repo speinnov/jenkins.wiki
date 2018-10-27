@@ -25,3 +25,8 @@ Create a startup sh file for jenkins server:  [start_jenkins_server.sh](https://
 
 and start the server : 
 ./start_jenkins_server.sh
+
+
+Jenkins configuration
+
+1.
