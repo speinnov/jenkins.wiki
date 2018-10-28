@@ -37,7 +37,7 @@ see talend commandline installation in this wiki for more detailed on <commandli
 
 see this link [Maven deploy to Nexus](https://blog.sonatype.com/maven-deploy-to-nexus)
 
-In the POM.XML the Talend Project you can added next elements : 
+In the POM.XML of Talend Project, you can add the next elements : 
 
 distributionManagement is the repository information where the packaged artifacts will be deployed,  
 The deploy goal of the plugin is mapped to the deploy phase of the Maven build.
@@ -47,8 +47,35 @@ The deploy goal of the plugin is mapped to the deploy phase of the Maven build.
 		      <id>nexus-snapshots</id>
 		      <url>http://localhost:8181/nexus/content/repositories/talend-snapshots</url>
 		   </snapshotRepository>
+                   <repository>
+                         <id>nexus-releases</id>
+                         <url>http://localhost:8181/nexus/content/repositories/talend-releases</url>
+                   </repository>
 		</distributionManagement>
-		  
+		<scm>
+		   <connection>scm:git:https://github.com/user/project.git</connection>
+		   <url>http://github.com/user/project</url>
+		   <developerConnection>scm:git:https://github.com/user/project.git</developerConnection>
+		</scm>
+		<!-- using the git protocol -->
+		<!--
+		<scm>
+		   <connection>scm:git:git@github.com:user/project.git</connection>
+		   <url>scm:git:git@github.com:user/project.git</url>
+		   <developerConnection>scm:git:git@github.com:user/project.git</developerConnection>
+		</scm>
+		-->
+		<!-- maven release Process -->
+		<plugin>
+		   <groupId>org.apache.maven.plugins</groupId>
+		   <artifactId>maven-release-plugin</artifactId>
+		   <version>2.4.2</version>
+		   <configuration>
+ 		     <tagNameFormat>v@{project.version}</tagNameFormat>
+ 		     <autoVersionSubmodules>true</autoVersionSubmodules>
+ 		     <releaseProfiles>releases</releaseProfiles>
+ 		  </configuration>
+		</plugin>
 		<!-- disable the existing, default mapping -->
 		<plugin>
 		   <groupId>org.apache.maven.plugins</groupId>
@@ -73,7 +100,7 @@ The deploy goal of the plugin is mapped to the deploy phase of the Maven build.
 		      </execution>
 		   </executions>
 		   <configuration>
-		      <serverId>nexus</serverId>
+		      <serverId>nexus-releases</serverId>
 		      <nexusUrl>http://localhost:8181/nexus/</nexusUrl>
 		      <skipStaging>true</skipStaging>
 		   </configuration>
@@ -83,11 +110,43 @@ We customized the talend_user_settings.xml to decalre the login authentification
   
      <servers>
         <server>
-           <id>nexus-snapshots</id>
+           <id>nexus-releases</id>
            <username>deployment</username>
            <password>the_pass_for_the_deployment_user</password>
         </server>
      </servers>
+
+
+It is in this process that the nexus-staging-maven-plugin is used to perform a deploy to the nexus-releases Nexus repository:
+
+     <profiles>
+        <profile>
+           <id>releases</id>
+           <build>
+              <plugins>
+                 <plugin>
+                    <groupId>org.sonatype.plugins</groupId>
+                    <artifactId>nexus-staging-maven-plugin</artifactId>
+                    <version>1.5.1</version>
+                    <executions>
+                       <execution>
+                          <id>default-deploy</id>
+                          <phase>deploy</phase>
+                          <goals>
+                             <goal>deploy</goal>
+                          </goals>
+                       </execution>
+                    </executions>
+                    <configuration>
+                       <serverId>nexus-releases</serverId>
+                       <nexusUrl>http://localhost:8081/nexus/</nexusUrl>
+                       <skipStaging>true</skipStaging>
+                         </configuration>
+                 </plugin>
+              </plugins>
+            </build>
+        </profile>
+     </profiles>
 
 This part of** [pom.xml](https://github.com/speinnov/jenkins/blob/master/NEXUS_PARAM/pom_addon.xml)** can be added to the project by using talend studio and project parameters/maven
  
