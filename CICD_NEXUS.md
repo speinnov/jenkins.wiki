@@ -182,7 +182,11 @@ for more details see [JENKINS-CICD-PIPELINE](https://github.com/speinnov/jenkins
 
 In a standard Jenkins job to perform the operation – no plugins necessary, at the Build configuration section the maven command can be:
 
-  `_ release:clean release:prepare release:perform  -DreleaseVersion=${releaseVersion} - DdevelopmentVersion=${developmentVersion}_`
+use "mvn versions:set" for batch update,  
+   `mvn versions:set -DnewVersion=1.0.3-SNAPSHOT`
+
+In second step:
+
+  `mvn release:clean release:prepare release:perform  -DreleaseVersion=${releaseVersion} - DdevelopmentVersion=${developmentVersion}`
 
 the perform step of the Release should necessarily be run by the same command as the preparestep – this is because the latter perform step will use the release.properties file created by prepare. This means that we cannot have a Jenkins Job running prepare and another running perform
-
