@@ -18,22 +18,37 @@ To deploy a release artifact :
 
 Information to communicate from Jenkins Job:
 
-BUILD STEPS
+## BUILD STEPS
 
-Option 1:
--Dproduct.path=<local path to commandline server>
--Dgeneration.type=local
-${deploy_nexus}
+**Option 1:**
+
+      -Dproduct.path=<local path to commandline server>
+      -Dgeneration.type=local
+      ${deploy_nexus}
 
 
-Option 2:
+**Option 2:**
 
 in Maven Options:
--Dcommandline.workspace=<JENKINS_HOME>/workspace/<jenkins Job name>
--Dcommandline.host=localhost
--Dcommandline.port=8002
--Dcommandline.user=jobbuilder@talend.com
--DprojectsTargetDirectory=${basedir}/projectSources
--DaltDeploymentRepository=talend-snapshots::talend-snapshots::http://localhost:8181/nexus
+
+       -Dcommandline.workspace=<JENKINS_HOME>/workspace/<jenkins Job name>
+       -Dcommandline.host=localhost
+       -Dcommandline.port=8002
+       -Dcommandline.user=jobbuilder@talend.com
+       -DprojectsTargetDirectory=${basedir}/projectSources
+       -DaltDeploymentRepository=talend-snapshots::talend-snapshots::http://localhost:8181/nexus
 
 
+Config on Jenkins
+
+       -Dcommandline.workspace=${cmdm_ProjectRoot}
+       -Dcommandline.host=macbookprobigdata.local
+       -Dcommandline.port=8002
+       -Dcommandline.user=jobbuilder@talend.com
+       -DprojectsTargetDirectory=${cmdm_ProjectRoot}${cmdl_targetBuild}
+       -Ddeploy.version=${ArtifactVersion}
+       -DaltDeploymentRepository=talend-snapshots::talend-snapshots::http://localhost:8181/nexus
+
+The deployment process
+
+mvn clean deploy -Dmaven.test.skip=true
