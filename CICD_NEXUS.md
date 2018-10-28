@@ -155,3 +155,35 @@ This part of** [pom.xml](https://github.com/speinnov/jenkins/blob/master/NEXUS_P
 mvn clean deploy -Dmaven.test.skip=true
 
 for more details see [JENKINS-CICD-PIPELINE](https://github.com/speinnov/jenkins/wiki/JENKINS-CICD-PIPELINE) section in this wiki. 
+
+**5. The release Process**
+
+**release:clean**
+* delete the release descriptor (release.properties)
+* delete any backup POM files
+
+**release:prepare**
+
+* perform some checks – there should be no uncommitted changes and the project should depend on no SNAPSHOT dependencies
+* change the version of the project in the pom file to a full release number (remove SNAPSHOT suffix) – in our example – 0.1
+* run the project test suites
+* commit and push the changes
+* create the tag out of this non-SNAPSHOT versioned code
+* increase the version of the project in the pom – in our example – 0.2-SNAPSHOT
+* commit and push the changes
+
+**release:perform**
+
+* checkout release tag from SCM
+* build and deploy released code
+
+
+**7. On Jenkins**
+
+In a standard Jenkins job to perform the operation – no plugins necessary, at the Build configuration section the maven command can be:
+
+   release:clean release:prepare release:perform  -DreleaseVersion=${releaseVersion} 
+   - DdevelopmentVersion=${developmentVersion}
+
+the perform step of the Release should necessarily be run by the same command as the preparestep – this is because the latter perform step will use the release.properties file created by prepare. This means that we cannot have a Jenkins Job running prepare and another running perform
+
