@@ -60,7 +60,8 @@ Move the path of the local repository, to talend user maven XML file, you need t
 or 
 {commandline local folder}/configuration/talend_user_maven.xml
 
-Other Option is to declare local repository and nexus authentification in <user_home>/.m2/settings.xml
+## Other Option 
+is to declare local repository and nexus authentification in <user_home>/.m2/settings.xml
 
     <settings>
         <localRepository>/opt/talend621/cmdline/studio/configuration/.m2/repository/</localRepository>
