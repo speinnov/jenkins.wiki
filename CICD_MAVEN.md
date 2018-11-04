@@ -60,6 +60,19 @@ Move the path of the local repository, to talend user maven XML file, you need t
 or 
 {commandline local folder}/configuration/talend_user_maven.xml
 
+Other Option is to declare local repository and nexus authentification in <user_home>/.m2/settings.xml
+
+    <settings>
+        <localRepository>/opt/talend621/cmdline/studio/configuration/.m2/repository/</localRepository>
+        <servers>
+                <server>
+                        <id>tac</id>
+                        <username>admin</username>
+                        <password>Talend123</password>
+                </server>
+        </servers>
+    </settings>
+
 
 ## 2. Import maven plugins into Nexus repository and install CI Builder into maven
 
@@ -88,6 +101,5 @@ _[INFO] Installing /opt/talend/talend_builder/Talend-CI-Builder-20170623_1246-V6
 _[INFO] Installing /opt/talend/talend_builder/Talend-CI-Builder-20170623_1246-V6.4.1/ci.builder-6.4.1.pom to /opt/talend/CommandLine641/configuration/.m2/repository/org/talend/ci.builder/6.4.1/ci.builder-6.4.1.pom_
 
 No the jar and pom file transferred into the commandline local repository {commandline local folder}/configuration/.m2
-
 
 
